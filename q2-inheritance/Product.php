@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+    *Dankwah Stephen offei
+    *22442615
+    *PHP q2 Inheritance
+*/
 // Note: getSummary() is kept non-final on Product so FoodItem, ElectronicItem,
 // and SmartPhone can override it while getSku() and getPrice() remain final.
 

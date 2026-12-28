@@ -1,3 +1,50 @@
+## Dankwah Stephen 0ffei
+
+## 22442615
+
+## https://github.com/stephen34220/dcit201-assignment2-php-22442615
+
+Student: Ama Mensah (10987654)
+Initial average: 0, count: 0
+bool(true)
+bool(true)
+bool(true)
+bool(false)
+bool(false)
+bool(false)
+DCIT 201: 84.5 (A)
+DCIT 203: 76 (B+)
+DCIT 205: 44 (F)
+DCIT 999: N/A (N/A)
+Courses: 3, Average: 68.17
+Expected error: Student ID must be exactly 8 digits.
+Created: Ama Mensah (10987654)
+
+=== Valid Score Additions ===
+addScore('DCIT 201', 86.0) => true
+addScore('DCIT 203', 77.5) => true
+addScore('DCIT 205', 64.0) => true
+addScore('DCIT 207', 48.0) => true
+
+=== Rejected Additions ===
+Score > 100 (MATH 201, 102.5) => false
+Duplicate (DCIT 201, 91.0) => false
+Bad format (dcit201, 80.0) => false
+
+=== Summary & Grades ===
+Course count: 4
+Average: 68.88
+DCIT 201: score=86.0, grade=A
+DCIT 203: score=77.5, grade=B+
+DCIT 205: score=64.0, grade=C
+DCIT 207: score=48.0, grade=E
+STAT 112: score=none, grade=N/A
+
+=== Guardrail Checks (try/catch) ===
+PASS (empty name rejected): Student name cannot be empty.
+PASS ($scores blocked): Cannot access private property StudentRecord::$scores
+PASS ($studentId readonly): Cannot modify readonly property StudentRecord::$studentId
+
 ## Difference Between `private` and `readonly` in PHP
 
 In PHP, `private` and `readonly` are keywords used to control how class properties can be accessed and modified. However, they serve different purposes.
@@ -51,6 +98,28 @@ The main difference is that `private` controls who can access a property, while 
 In this class, `public readonly` allows the student ID to be accessed but not changed, whereas `private` ensures that scores are protected and can only be managed through the class's methods.
 
 ## Understanding Protected, Private and Final in Inheritance
+
+        === Product Summaries ===
+
+Fresh Milk 1L (FD-002) - GHS 28.00 | Expires: 2026-11-15
+Jasmine Rice 5kg (FD-001) - GHS 120.00 | Expires: 2027-06-30
+65W USB-C Charger (EL-010) - GHS 250.00 | Warranty: 12 months
+Spark 30C (SP-101) - GHS 2400.00 | Warranty: 24 months | Storage: 256GB
+
+=== Expiry Checks (as of 2026-12-21) ===
+FD-002 isExpired(): true
+FD-001 isExpired(): false
+
+=== Smartphone Discount ===
+Before discount: Spark 30C (SP-101) - GHS 2400.00 | Warranty: 24 months | Storage: 256GB
+After 10% discount: Spark 30C (SP-101) - GHS 2160.00 | Warranty: 24 months | Storage: 256GB
+
+=== Inheritance Checks ===
+phone instanceof SmartPhone: true
+phone instanceof ElectronicItem: true
+phone instanceof Product: true
+get_parent_class($phone): ElectronicItem
+get_parent_class(ElectronicItem): Product
 
 ### 1. Why can SmartPhone use `$this->name` but not `$this->sku`?
 
@@ -158,6 +227,18 @@ In this example, `SmartPhone` can access `$name` because it is protected, but ca
 
 ## Polymorphism in the Checkout Function
 
+            === Checkout Results (GHS 200.00 each) ===
+
+Amount: GHS 200.00 | Method: Mobile Money (MTN - 0241234567) | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card ending in 6543 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: Bank Transfer (GCB Bank) | Fee: GHS 3.50 | Total: GHS 203.50
+
+Total of all fees: GHS 10.50
+
+=== Invalid Mobile Money Check ===
+PASS (invalid mobile money number rejected): Phone number must be exactly 10 digits starting with 0.
+
 ### 1. How does checkout() give a different result for each object although its code never changes?
 
 The `checkout()` function demonstrates **polymorphism** because it can accept different payment objects through the same interface, `PaymentMethod`.
@@ -253,6 +334,33 @@ This follows the **Open/Closed Principle (OCP)** of SOLID design, which states t
 In this case, the checkout function can support new payment methods without changing its existing implementation.
 
 ## Question 4: Abstraction – Report Exporters
+
+        === CSV Export ===
+
+Student ID,Name,Score
+10987654,Ama Mensah,84.5
+10876543,Kwame Boateng,76
+10765432,Esi Owusu,91
+Total records: 3 | Generated on 2026-12-21
+
+=== Markdown Export ===
+
+# DCIT 201 Lab Scores
+
+| Student ID | Name          | Score |
+| ---------- | ------------- | ----- |
+| 10987654   | Ama Mensah    | 84.5  |
+| 10876543   | Kwame Boateng | 76    |
+| 10765432   | Esi Owusu     | 91    |
+
+_Total records: 3 | Generated on 2026-12-21_
+
+=== Saved Files ===
+CSV saved to: output/lab_scores.csv
+Markdown saved to: output/lab_scores.md
+
+=== Abstract Class Check (try/catch) ===
+PASS (ReportExporter blocked): Cannot instantiate abstract class ReportExporter
 
 ### 1. Why is `export()` final while `formatHeader()` and `formatRow()` are abstract?
 

@@ -1,7 +1,11 @@
 <?php
 
 declare(strict_types=1);
-
+/**
+    *Dankwah Stephen offei
+    *22442615
+    *PHP q1 Encapsulation
+*/
 final class StudentRecord
 {
     /** @var array<string, float> */

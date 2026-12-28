@@ -1,7 +1,11 @@
 <?php
 
 declare(strict_types=1);
-
+/**
+    *Dankwah Stephen offei
+    *22442615
+    *PHP q1 Encapsulation
+*/
 require_once __DIR__ . '/StudentRecord.php';
 
 $record = new StudentRecord('10987654', 'Ama Mensah');
@@ -21,7 +25,7 @@ foreach ($coursesToAdd as [$code, $score]) {
     echo sprintf("addScore('%s', %.1f) => %s\n", $code, $score, $ok ? 'true' : 'false');
 }
 
-// 2. Invalid scores / duplicates / malformed course codes rejected
+// 2. Invalid scores course codes rejected
 echo "\n=== Rejected Additions ===\n";
 echo 'Score > 100 (MATH 201, 102.5) => ' . ($record->addScore('MATH 201', 102.5) ? 'true' : 'false') . "\n";
 echo 'Duplicate (DCIT 201, 91.0) => ' . ($record->addScore('DCIT 201', 91.0) ? 'true' : 'false') . "\n";
@@ -49,7 +53,6 @@ try {
 }
 
 try {
-    // Private property cannot be read from outside the class
     $property = 'scores';
     $scores = $record->{$property};
     echo "FAIL: \$scores was accessible.\n";
@@ -58,7 +61,6 @@ try {
 }
 
 try {
-    // Readonly property cannot be reassigned after construction
     $property = 'studentId';
     $record->{$property} = '87654321';
     echo "FAIL: \$studentId was modified.\n";

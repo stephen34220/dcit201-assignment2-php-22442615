@@ -1,7 +1,11 @@
 <?php
 
 declare(strict_types=1);
-
+/**
+    *Dankwah Stephen offei
+    *22442615
+    *PHP q2 Inheritance
+*/
 require_once __DIR__ . '/Product.php';
 
 class FoodItem extends Product
