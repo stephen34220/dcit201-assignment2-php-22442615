@@ -4,6 +4,7 @@
 
 ## https://github.com/stephen34220/dcit201-assignment2-php-22442615
 
+```php
 Student: Ama Mensah (10987654)
 Initial average: 0, count: 0
 bool(true)
@@ -44,6 +45,7 @@ STAT 112: score=none, grade=N/A
 PASS (empty name rejected): Student name cannot be empty.
 PASS ($scores blocked): Cannot access private property StudentRecord::$scores
 PASS ($studentId readonly): Cannot modify readonly property StudentRecord::$studentId
+```
 
 ## Difference Between `private` and `readonly` in PHP
 
@@ -99,6 +101,7 @@ In this class, `public readonly` allows the student ID to be accessed but not ch
 
 ## Understanding Protected, Private and Final in Inheritance
 
+```php
         === Product Summaries ===
 
 Fresh Milk 1L (FD-002) - GHS 28.00 | Expires: 2026-11-15
@@ -120,6 +123,7 @@ phone instanceof ElectronicItem: true
 phone instanceof Product: true
 get_parent_class($phone): ElectronicItem
 get_parent_class(ElectronicItem): Product
+```
 
 ### 1. Why can SmartPhone use `$this->name` but not `$this->sku`?
 
