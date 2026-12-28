@@ -1,8 +1,8 @@
-## Dankwah Stephen 0ffei
+# Dankwah Stephen 0ffei
 
 ## 22442615
 
-## https://github.com/stephen34220/dcit201-assignment2-php-22442615
+Repository: [https://github.com/stephen34220/dcit201-assignment2-php-22442615](https://github.com/stephen34220/dcit201-assignment2-php-22442615)
 
 ```php
 Student: Ama Mensah (10987654)
@@ -220,7 +220,7 @@ Since `FoodItem` extends `Product`, it inherits the `getSku()` method. Attemptin
 
 Therefore, PHP stops execution and produces a fatal error.
 
-### Conclusion
+### 2. Conclusion
 
 - `protected` allows a property to be accessed by child classes.
 - `private` restricts direct access to the class where the property was declared.
@@ -231,6 +231,7 @@ In this example, `SmartPhone` can access `$name` because it is protected, but ca
 
 ## Polymorphism in the Checkout Function
 
+```php
             === Checkout Results (GHS 200.00 each) ===
 
 Amount: GHS 200.00 | Method: Mobile Money (MTN - 0241234567) | Fee: GHS 2.00 | Total: GHS 202.00
@@ -242,6 +243,7 @@ Total of all fees: GHS 10.50
 
 === Invalid Mobile Money Check ===
 PASS (invalid mobile money number rejected): Phone number must be exactly 10 digits starting with 0.
+```
 
 ### 1. How does checkout() give a different result for each object although its code never changes?
 
@@ -329,7 +331,7 @@ I would not need to:
 3. Add new `if`, `switch` or `instanceof` conditions to identify the gift voucher.
 4. Change the existing `PaymentMethod` interface.
 
-### Conclusion
+### 3. Conclusion
 
 Polymorphism makes the checkout system flexible and easy to extend. New payment methods can be introduced by creating additional classes that implement the existing `PaymentMethod` interface.
 
@@ -339,6 +341,7 @@ In this case, the checkout function can support new payment methods without chan
 
 ## Question 4: Abstraction – Report Exporters
 
+```php
         === CSV Export ===
 
 Student ID,Name,Score
@@ -365,6 +368,7 @@ Markdown saved to: output/lab_scores.md
 
 === Abstract Class Check (try/catch) ===
 PASS (ReportExporter blocked): Cannot instantiate abstract class ReportExporter
+```
 
 ### 1. Why is `export()` final while `formatHeader()` and `formatRow()` are abstract?
 
